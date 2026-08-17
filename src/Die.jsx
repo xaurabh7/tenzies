@@ -1,3 +1,4 @@
+
 export default function Die(props) {
     return (
         <button className={props.isHeld ? "held" : ""}
@@ -9,4 +10,5 @@ export default function Die(props) {
             {props.value}
         </button>
     )
+
 }

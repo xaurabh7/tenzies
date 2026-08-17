@@ -1,0 +1,124 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+  color: #293264;
+}
+
+main {
+  width: min(90%, 700px);
+  margin: 0 auto;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: 2.5rem;
+}
+
+main > p {
+  margin: 0 auto 30px;
+  max-width: 500px;
+  line-height: 1.5;
+  color: #4b5563;
+}
+
+/* Dice layout */
+.die-container {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+  max-width: 500px;
+  margin: 35px auto;
+}
+
+/* Individual die */
+.die-container button {
+  width: 70px;
+  height: 70px;
+  margin: auto;
+  border: none;
+  border-radius: 10px;
+  background: white;
+  color: #293264;
+  font-size: 1.6rem;
+  font-weight: bold;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.die-container button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.die-container button:active {
+  transform: translateY(0);
+}
+
+/* Held die */
+.die-container button.held {
+  background: #59e391;
+  color: #1f5134;
+  box-shadow: 0 4px 10px rgba(50, 150, 90, 0.25);
+}
+
+/* Roll / New Game button */
+main > button {
+  border: none;
+  border-radius: 7px;
+  padding: 12px 28px;
+  background: #5035ff;
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease;
+}
+
+main > button:hover {
+  transform: translateY(-2px);
+  background: #432bd9;
+}
+
+main > button:active {
+  transform: translateY(0);
+}
+
+/* Keyboard accessibility */
+button:focus-visible {
+  outline: 3px solid #ffcc00;
+  outline-offset: 3px;
+}
+
+/* Mobile */
+@media (max-width: 500px) {
+  main {
+    padding: 40px 10px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .die-container {
+    gap: 10px;
+  }
+
+  .die-container button {
+    width: 55px;
+    height: 55px;
+    font-size: 1.3rem;
+  }
+}
